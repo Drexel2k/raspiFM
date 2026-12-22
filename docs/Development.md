@@ -55,30 +55,7 @@ In Visual Studio Code:
     - Install the wheel: `pip install ./PyQt6-6.8.3-cp39-abi3-manylinux_2_28_aarch64.whl` e.g.
 
 ## Requirements for Spotify Connect for Raspberry Pi OS/Linux
-To use the Spotify conncet feature, spotifyd needs to be installed. Unfortunetally, spotifyd delivers only 32 bit binaries,
-so we have to build a 64 bit version by ourselves or use the binary from [libs](/libs) directory (or setup a 32 bit environment in the 64 bit raspberry pi OS). 
-
-If you want to build your spotifyd 64 bit binary, follow start with step 1.  
-If you want to use the file from the [libs](/libs) directory skip step 1 to 9 and start from step 10.
-
-To build a 64 bit spotifyd binary:
-- 1. Uninstall current rust compiler if one is installed, it may be to old, e.g. by: `sudo apt remove rustc` or `rustup self uninstall`
-- 2. On other Linux distributions than Raspberry Pi OS, e.g. Ubuntu you may need to install curl to install the current rust tolchain: `sudo apt install curl`
-- 3. Install current rust toolchain, select option 1: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
-- 4. Setup environment variable: `source "$HOME/.cargo/env"`
-- 5. Create a new directory for the repository: `mkdir ~/spotifyd_repo` and switch to the directory: `cd ~/spotifyd_repo`.
-- 6. Clone the repository: `git clone https://github.com/Spotifyd/spotifyd.git .`
-- 7. Install required packages: `sudo apt install libasound2-dev libdbus-1-dev`, on other Linux distributions than Raspberry, e.g. Ubuntu you may need to install further packages to compile spotifyd, `sudo apt install build-essential pkg-config`, some of these packages may also already be installed during IDE setup.
-- 8. If you do not want to compile the latest commit, but the latest release, look up the latest release tag: https://github.com/Spotifyd/spotifyd/releases or https://github.com/Spotifyd/spotifyd/tags and do: `git checkout tags/v0.4.2` e.g.
-- 9. Build spotifyd with DBus support: `cargo build --release --locked --features dbus_mpris,pulseaudio_backend`, this takes some minutes
-
-Install spotifiyd and set up the daemon:
-- 10. Copy the compiled file to /usr/bin: `sudo cp ./target/release/spoetifyd /usr/bin` or use the file from libs(spotifyd-0.4.2-dbus-pulse_aarch64): 
-  - x64: `sudo cp ~/raspifm_repo/libs/spotifyd-0.3.5-dbus-pulse_aarch64 /usr/bin/spotifyd`
-  -   - Care! Current spotifyd stable release hase some issues due to Spotify backend changes. Use the latest build instead: `sudo cp ~/raspifm_repo/libs/spotifyd-commit-e280d84124d854af3c2f9509ba496b1c2ba6a1ae-librespot-0.4.2-dbus-pulse_aarch64 /usr/bin/spotifyd`
-  - arm64: `sudo cp ~/raspifm_repo/libs/spotifyd-0.3.5-dbus-pulse_aarch64 /usr/bin/spotifyd`
-- 11. Copy the spotifyd config file from [configs](/configs/spotifyd.conf) to /etc: `sudo cp ~/raspifm_repo/configs/spotifyd.conf /etc`
-- 12. Set up daemon: Copy the file from [configs](/configs/spotifyd.service) to /etc/systemd/system: `sudo cp ~/raspifm_repo/configs/spotifyd.service /etc/systemd/user`
-- 13. Enable the daemon/autostart: `systemctl --user enable spotifyd.service`
-- 14. Allow the spotifyd daemon to register services on the system DBus: Copy the file from [configs](/configs/spotifyd-dbus.conf) to /usr/share/dbus-1/system.d: `sudo cp ~/raspifm_repo/configs/spotifyd-dbus.conf /usr/share/dbus-1/system.d`
-- 15. Reboot
+To use the Spotify conncet feature, Spotify Soloist needs to be set up: 
+- 1. Create a Spotify Soloist API Key on https://developer.spotify.com/dashboard/soloist . This needs to be done with an account with Spotify Premium. Do not share your key, it is a private key. Each Spotify Soloist user/device must generate their own key from Spotify for Developers.
+- 2. Download the archive for your architecture from https://developer.spotify.com/personal/documentation/soloist/reference/downloads-and-updates . Extract it and copy the executable to /usr/bin/, e.g. `mkdir -p ~/.local/bin` `cp ~/Downloads/soloist_release_arm64/soloist ~/.local/bin/spotify_soloist` `chmod 755 ~/.local/bin/spotify_soloist`
+- 3. Initial set up of Soloist with the API key: `/usr/bin/spotify_soloist setup-api-key` . Enter you API Key when asked for it, the input is hidden.

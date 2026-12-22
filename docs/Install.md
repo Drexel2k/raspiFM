@@ -40,11 +40,10 @@ Do a `sudo apt update` first.
 - 2. Clone the repository: `git clone https://github.com/Drexel2k/raspiFM .`
 - 3. If you do not want to use the latest commit, but the latest release, look up the latest release tag: https://github.com/Drexel2k/raspiFM/releases or https://github.com/Drexel2k/raspiFM/tags and do: `git checkout tags/v1.0` e.g.
 
-## Setup Spotify Connect / spotifyd
-- 1. Copy spotifyd binary to /usr/bin: `sudo cp ~/raspifm_repo/libs/spotifyd-0.4.2-dbus-pulse_aarch64 /usr/bin/spotifyd`
-- 2. Copy the spotifyd config file from [configs](/configs/spotifyd.conf) to /etc: `sudo cp ~/raspifm_repo/configs/spotifyd.conf /etc`
-- 5. Allow the spotifyd to register services on the system DBus: Copy the file from [configs](/configs/spotifyd-dbus.conf) to /usr/share/dbus-1/system.d: `sudo cp ~/raspifm_repo/configs/spotifyd-dbus.conf /usr/share/dbus-1/system.d`
-- 6. Reboot
+## Setup Spotify Connect / Spotify Soloist
+- 1. Create a Spotify Soloist API Key on https://developer.spotify.com/dashboard/soloist . This needs to be done with an account with Spotify Premium. Do not share your key, it is a private key. Each Spotify Soloist user/device must generate their own key from Spotify for Developers.
+- 2. Download the archive for your architecture from https://developer.spotify.com/personal/documentation/soloist/reference/downloads-and-updates . Extract it and copy the executable to /usr/bin/, e.g. `mkdir -p ~/.local/bin` `cp ~/Downloads/soloist_release_arm64/soloist ~/.local/bin/spotify_soloist` `chmod 755 ~/.local/bin/spotify_soloist`
+- 3. Initial set up of Soloist with the API key: `/usr/bin/spotify_soloist setup-api-key` . Enter you API Key when asked for it, the input is hidden.
 
 ## Setup raspiFM
 - 1. Install gui libraries for touch ui and nginx for web ui: `sudo apt install qt6-base-dev libqt6svg6-dev qt6-wayland nginx`
