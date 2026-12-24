@@ -28,9 +28,6 @@ class RadioWidget(QWidget):
 
         self.__nostations_controls_set = False
 
-    #Added to separate public method to emit signals on radio playback init so that possible Spotify playback is stopped
-    #via beforeplaystarting signal. If this would all be in __init__ signal connection can only take place after
-    #playback initialization. But spotifyd can start playback before as the daemon is totally independant.
     def init_playback(self, startplaying:bool) -> None:
         station = None
         if RaspiFMQtProxy().radio_isplaying():

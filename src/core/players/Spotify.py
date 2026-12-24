@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from core.players.SpotifyInfo import SpotifyInfo
 from core.players.PlayerState import PlayerState
+from core.players.SpotifySoloistControl import SpotifySoloistControl
 
 class Spotify:
     __slots__ = ["__state", "__spotifyinfo"]
@@ -47,3 +48,6 @@ class Spotify:
     def __init(self):
         self.__spotifyinfo = None
         self.__state = PlayerState.Stopped
+
+    def stop(self) -> None:
+        SpotifySoloistControl().stop()

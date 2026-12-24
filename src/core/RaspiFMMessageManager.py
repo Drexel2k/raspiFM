@@ -15,7 +15,7 @@ from core.RaspiFMMessage import RaspiFMMessage
 from core.StartWith import StartWith
 from core.business.InvalidOperationError import InvalidOperationError
 from core.players.VlcRadioMonitor import VlcRadioMonitor
-from core.players.DBusSpotifyMonitor import DBusSpotifyMonitor
+from core.players.SpotifySoloistControl import SpotifySoloistControl
 from core.players.SpotifyInfo import SpotifyInfo
 from core.socket.SocketManager import SocketManager
 
@@ -53,7 +53,7 @@ class RaspiFMMessageManager:
             while run:
                 raspifm_call = raspifm_call_queue.get()
                 if isinstance(raspifm_call, MessageResponse):
-                    #the server expects only queries and no reponses
+                    #the server expects only queries and no responses
                     #in the read queue as it doesn't send any queries
                     #which expect a response.
                     if not self.__logger is None:
@@ -128,13 +128,16 @@ class RaspiFMMessageManager:
 
                         #not every client needs radio players updates,
                         #e.g. the web client which is only for favorites management doesn't nee these updates.
+                        #todo: the "player" should notify the core and the core should notify subscribe observers of changes. Observer then should be the this class which sends updates to the clients with subscriptions
+                        #this would give a little more control to the core...
                         for client_socket_address in self.__clients_with_spotify_update_subscriptions:
                             spotify_currently_playing = RaspiFM().spotify_currently_playing()
                             self.__socket_manager.send_message_to_client(client_socket_address, raspifm_call.message[socketstrings.message_string], {"spotify_currently_playing": None if spotify_currently_playing is None else spotify_currently_playing.to_dict()})
 
                     if raspifm_call.message[socketstrings.message_string] == "radio_change":
                         #not every client needs radio players updates,
-                        #e.g. the web client which is only for favorites management doesn't nee these updates.
+                        #e.g. the web client which is only for favorites management doesn't need these updates.
+                        #todo: the "player" should notify the core and the core should notify subscribe observers of changes. Observer then should be the this class which sends updates to the clients with subscriptions
                         for client_socket_address in self.__clients_with_spotify_update_subscriptions:
                             self.__socket_manager.send_message_to_client(client_socket_address, raspifm_call.message[socketstrings.message_string], raspifm_call.message[socketstrings.args_string])
 
@@ -147,7 +150,7 @@ class RaspiFMMessageManager:
     def __shutdown_all(self, reason:str) -> None:
         try:
             VlcRadioMonitor().stop_meta_getter()
-            DBusSpotifyMonitor().shutdown()
+            SpotifySoloistControl().shutdown()
             self.__socket_manager.shutdown()
 
             if not utils.str_isnullorwhitespace(reason):

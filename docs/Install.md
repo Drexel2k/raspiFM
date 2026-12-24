@@ -42,7 +42,7 @@ Do a `sudo apt update` first.
 
 ## Setup Spotify Connect / Spotify Soloist
 - 1. Create a Spotify Soloist API Key on https://developer.spotify.com/dashboard/soloist . This needs to be done with an account with Spotify Premium. Do not share your key, it is a private key. Each Spotify Soloist user/device must generate their own key from Spotify for Developers.
-- 2. Download the archive for your architecture from https://developer.spotify.com/personal/documentation/soloist/reference/downloads-and-updates . Extract it and copy the executable to /usr/bin/, e.g. `mkdir -p ~/.local/bin` `cp ~/Downloads/soloist_release_arm64/soloist ~/.local/bin/spotify_soloist` `chmod 755 ~/.local/bin/spotify_soloist`
+- 2. Download the archive for your architecture from https://developer.spotify.com/personal/documentation/soloist/reference/downloads-and-updates . Extract it and copy the executable to ~/.local/bin, e.g. `mkdir -p ~/.local/bin`, `cp ~/Downloads/soloist_release_arm64/soloist ~/.local/bin/spotify_soloist`, `chmod 755 ~/.local/bin/spotify_soloist`
 - 3. Initial set up of Soloist with the API key: `/usr/bin/spotify_soloist setup-api-key` . Enter you API Key when asked for it, the input is hidden.
 
 ## Setup raspiFM
@@ -74,5 +74,4 @@ Do a `sudo apt update` first.
     - `python3 -m venv /usr/bin/local/raspifm/.venv`
     - `/usr/bin/local/raspifm/.venv/bin/python3 -m pip install -r ~/raspifm_repo/piprequirements.txt`
     - `/usr/bin/local/raspifm/.venv/bin/python3 -m pip install ~/raspifm_repo/libs/PyQt6-6.8.1-cp39-abi3-manylinux_2_28_aarch64.whl`
-  - Copy/overwrite spotifyd binary to /usr/bin: `sudo cp ~/raspifm_repo/libs/spotifyd-0.4.2-dbus-pulse_aarch64 /usr/bin/spotifyd`
-  - If there are config changes, also refresh the config files: `sudo cp ~/raspifm_repo/configs/spotifyd.conf /etc`, `sudo cp ~/raspifm_repo/configs/spotifyd-dbus.conf /usr/share/dbus-1/system.d`, `sudo cp ~/raspifm_repo/configs/raspifm.nginx /etc/nginx/sites-available/raspifm`, `cp ~/raspifm_repo/configs/raspifm.desktop ~/.config/autostart`
+  - If there are config changes, also refresh the config files: `sudo cp ~/raspifm_repo/configs/raspifm.nginx /etc/nginx/sites-available/raspifm`, `cp ~/raspifm_repo/configs/raspifm.desktop ~/.config/autostart`

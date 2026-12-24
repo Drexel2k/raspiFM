@@ -206,7 +206,7 @@ class MainWindow(QMainWindow):
 
     def __radio_starts_playing(self) -> None:
         RaspiFMQtProxy().spotify_stop()
-        #Spotify icon is changed on Spotify stopped playing DBus message
+        #Spotify icon is changed on Spotify stopped playing message
         self.__change_icon_radio_playing()
 
     def __radioclicked(self) -> None:
@@ -329,7 +329,7 @@ class MainWindow(QMainWindow):
                 process_ids_to_end.append(process_matched_info[1])
         
         ps_process = Popen(["ps", "-aux"], stdout=subprocess.PIPE, text=True)
-        prgrep_process = Popen(["grep", "-i", "spotifyd"], stdin=ps_process.stdout, stdout=subprocess.PIPE, text=True)
+        prgrep_process = Popen(["grep", "-i", "spotify_soloist"], stdin=ps_process.stdout, stdout=subprocess.PIPE, text=True)
         processes_matched = prgrep_process.communicate()[0]
 
         for process_matched in processes_matched.splitlines():

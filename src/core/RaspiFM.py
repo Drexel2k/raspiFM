@@ -26,7 +26,7 @@ from core.business.Favorites import Favorites
 from core.business.RadioStations import RadioStations
 from core.business.RadioStation import RadioStation
 from core.business.FavoriteList import FavoriteList
-from core.players.DBusSpotifyMonitor import DBusSpotifyMonitor
+from core.players.SpotifySoloistControl import SpotifySoloistControl
 from core.players.VlcRadioMonitor import VlcRadioMonitor
 from core.players.Spotify import Spotify
 from core.players.SpotifyInfo import SpotifyInfo
@@ -46,13 +46,13 @@ class RaspiFM:
     def version(self) -> str:
         return self.__version
     
-    def __new__(cls, spotify_info:SpotifyInfo = None):
+    def __new__(cls):
         if cls.__instance is None:
             cls.__instance = super(RaspiFM, cls).__new__(cls)
-            cls.__instance.__init(spotify_info)
+            cls.__instance.__init()
         return cls.__instance
     
-    def __init(self, spotify_info:SpotifyInfo):
+    def __init(self):
         self.__version = "1.0.2"
         requestbase.version = self.__version
 
@@ -89,7 +89,7 @@ class RaspiFM:
 
         Vlc().volume = self.__settings.usersettings.touch_volume
 
-        Spotify().currentlyplaying = spotify_info
+        Spotify()
     
     def stationapis_get(self, name:str, country:str, language:str, tags:list, orderby:str, reverse:bool, page:int) -> list:
         stations_api = stationapi.query_stations_advanced(name, country, language, tags, orderby, reverse, page)
@@ -344,7 +344,7 @@ class RaspiFM:
         return Spotify().currentlyplaying
     
     def spotify_stop(self) -> None:
-        DBusSpotifyMonitor().stop_spotify()
+        Spotify().stop()
 
     def raspifm_getversion(self) -> str:
         return self.version
