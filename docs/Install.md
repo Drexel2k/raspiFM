@@ -43,7 +43,7 @@ Do a `sudo apt update` first.
 ## Setup Spotify Connect / Spotify Soloist
 - 1. Create a Spotify Soloist API Key on https://developer.spotify.com/dashboard/soloist . This needs to be done with an account with Spotify Premium. Do not share your key, it is a private key. Each Spotify Soloist user/device must generate their own key from Spotify for Developers.
 - 2. Download the archive for your architecture from https://developer.spotify.com/personal/documentation/soloist/reference/downloads-and-updates . Extract it and copy the executable to ~/.local/bin, e.g. `mkdir -p ~/.local/bin`, `cp ~/Downloads/soloist_release_arm64/soloist ~/.local/bin/spotify_soloist`, `chmod 755 ~/.local/bin/spotify_soloist`
-- 3. Initial set up of Soloist with the API key: `/usr/bin/spotify_soloist setup-api-key` . Enter you API Key when asked for it, the input is hidden.
+- 3. Initial set up of Soloist with the API key: `~/.local/bin/spotify_soloist setup-api-key` . Enter you API Key when asked for it, the input is hidden.
 
 ## Setup raspiFM
 - 1. Install gui libraries for touch ui and nginx for web ui: `sudo apt install qt6-base-dev libqt6svg6-dev qt6-wayland nginx`
